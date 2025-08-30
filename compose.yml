@@ -1,0 +1,14 @@
+name: self-host-demo
+
+services:
+  adguardhome:
+    restart: unless-stopped
+    volumes:
+      - ./adguard_work:/opt/adguardhome/work
+      - ./adguard_conf:/opt/adguardhome/conf
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+      - 80:80/tcp
+      - 3000:3000/tcp
+    image: adguard/adguardhome
