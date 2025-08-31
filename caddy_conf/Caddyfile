@@ -15,9 +15,7 @@
 	}
 }
 
-adguard.home.arpa {
-	reverse_proxy adguardhome
-
+(local_https) {
 	tls {
 		issuer internal {
 			ca local_ca
@@ -26,15 +24,17 @@ adguard.home.arpa {
 	}
 }
 
+adguard.home.arpa {
+	reverse_proxy adguardhome
+
+	import local_https
+}
+
 mockhttp.home.arpa {
 	reverse_proxy mockhttp:3000
+	log
 
-	tls {
-		issuer internal {
-			ca local_ca
-			sign_with_root
-		}
-	}
+	import local_https
 }
 
 :80 {
