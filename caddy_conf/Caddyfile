@@ -26,6 +26,17 @@ adguard.home.arpa {
 	}
 }
 
+mockhttp.home.arpa {
+	reverse_proxy mockhttp:3000
+
+	tls {
+		issuer internal {
+			ca local_ca
+			sign_with_root
+		}
+	}
+}
+
 :80 {
 	reverse_proxy adguardhome
 }

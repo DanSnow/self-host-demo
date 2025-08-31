@@ -20,3 +20,5 @@ services:
     volumes:
       - ./caddy_conf:/etc/caddy
       - ./caddy_data:/data
+  mockhttp:
+    image: jaredwray/mockhttp:latest
