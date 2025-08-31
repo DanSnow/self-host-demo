@@ -9,6 +9,14 @@ services:
     ports:
       - 53:53/tcp
       - 53:53/udp
-      - 80:80/tcp
+      # - 80:80/tcp
       - 3000:3000/tcp
     image: adguard/adguardhome
+  caddy:
+    image: caddy:latest
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./caddy_conf:/etc/caddy
+      - ./caddy_data:/data
