@@ -1,3 +1,31 @@
+{
+	on_demand_tls {
+		ask http://example.com
+	}
+
+	pki {
+		ca local_ca {
+			name local_ca
+
+			root {
+				cert /data/certs/rootCA.pem
+				key /data/certs/rootCA-key.pem
+			}
+		}
+	}
+}
+
+adguard.home.arpa {
+	reverse_proxy adguardhome
+
+	tls {
+		issuer internal {
+			ca local_ca
+			sign_with_root
+		}
+	}
+}
+
 :80 {
 	reverse_proxy adguardhome
 }
